@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — TradeMandi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132038;
+    --navy-2:#1c2f4f;
+    --paper:#F6F4EE;
+    --paper-2:#EFEBE0;
+    --amber:#E8992E;
+    --amber-2:#c97e1b;
+    --green:#1F7A4D;
+    --green-2:#e7f3ec;
+    --ink:#20242c;
+    --ink-soft:#565f6d;
+    --line:#dcd6c6;
+    --white:#ffffff;
+    --red:#c1432f;
+    --radius:10px;
+    --disp:'Archivo', sans-serif;
+    --body:'Source Sans 3', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  button, input, select{font-family:inherit;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ---------- Page shell ---------- */
+  .auth-shell{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,460px);
+  }
+  @media (max-width:880px){
+    .auth-shell{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Brand panel (left) ---------- */
+  .brand-panel{
+    background:var(--navy);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:40px 48px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .brand-panel::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 85% 10%, rgba(232,153,46,.16), transparent 45%),
+      radial-gradient(circle at 8% 92%, rgba(31,122,77,.2), transparent 42%);
+    pointer-events:none;
+  }
+  @media (max-width:880px){
+    .brand-panel{padding:28px 24px;min-height:220px;}
+  }
+  .brand-top{position:relative;display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:-.02em;}
+  .brand-top .mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--amber),var(--amber-2));display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:900;font-size:14px;}
+  .brand-mid{position:relative;max-width:440px;margin:40px 0;}
+  .brand-mid .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .brand-mid .eyebrow::before{content:"";width:24px;height:1px;background:var(--amber);}
+  .brand-mid h1{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.01em;margin:0 0 14px;}
+  .brand-mid h1 span{color:var(--amber);}
+  .brand-mid p{font-size:15px;line-height:1.6;color:#c3cbdb;margin:0;}
+  @media (max-width:880px){.brand-mid{display:none;}}
+
+  .brand-stats{position:relative;display:flex;gap:30px;flex-wrap:wrap;}
+  .brand-stats div{font-family:var(--disp);font-weight:800;font-size:20px;color:var(--white);}
+  .brand-stats span{display:block;font-family:var(--body);font-weight:400;font-size:11.5px;color:#9aa6ba;margin-top:2px;}
+  @media (max-width:880px){.brand-stats{display:none;}}
+
+  /* ---------- Form panel (right) ---------- */
+  .form-panel{
+    background:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 32px;
+  }
+  .form-card{width:100%;max-width:380px;}
+
+  .tab-row{display:flex;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:28px;background:var(--paper-2);}
+  .tab-btn{flex:1;padding:10px 0;border-radius:7px;font-weight:700;font-size:13.5px;background:transparent;color:var(--ink-soft);transition:background .15s ease, color .15s ease;}
+  .tab-btn.active{background:var(--navy);color:var(--white);}
+
+  .form-view{display:none;}
+  .form-view.active{display:block;animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  .form-head h2{font-family:var(--disp);font-weight:800;font-size:24px;margin:0 0 6px;color:var(--navy);letter-spacing:-.01em;}
+  .form-head p{margin:0 0 26px;font-size:13.5px;color:var(--ink-soft);}
+  .form-head p a{color:var(--green);font-weight:600;}
+  .form-head p a:hover{text-decoration:underline;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:.01em;}
+  .field .input-shell{position:relative;}
+  .field input, .field select{
+    width:100%;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    padding:11px 12px;
+    font-size:14px;
+    color:var(--ink);
+    background:var(--white);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(19,32,56,.08);}
+  .field input.error{border-color:var(--red);}
+  .field .error-msg{display:none;color:var(--red);font-size:12px;margin-top:5px;}
+  .field.has-error .error-msg{display:block;}
+  .field.has-error label{color:var(--red);}
+
+  .toggle-pass{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:12px;font-weight:700;color:var(--ink-soft);padding:2px 4px;}
+  .toggle-pass:hover{color:var(--navy);}
+
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:400px){.row-2{grid-template-columns:1fr;}}
+
+  .field-meta{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 20px;font-size:12.5px;}
+  .remember{display:flex;align-items:center;gap:7px;color:var(--ink-soft);}
+  .remember input{width:14px;height:14px;accent-color:var(--navy);}
+  .forgot{color:var(--green);font-weight:600;}
+  .forgot:hover{text-decoration:underline;}
+
+  .terms-row{display:flex;align-items:flex-start;gap:8px;margin:4px 0 20px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+  .terms-row input{width:14px;height:14px;margin-top:2px;accent-color:var(--navy);flex-shrink:0;}
+  .terms-row a{color:var(--green);font-weight:600;}
+  .terms-row a:hover{text-decoration:underline;}
+
+  .btn-primary{
+    width:100%;background:var(--amber);color:var(--navy);font-weight:700;
+    padding:13px 0;border-radius:8px;font-size:14.5px;transition:background .15s ease;
+  }
+  .btn-primary:hover{background:var(--amber-2);}
+  .btn-primary:disabled{opacity:.55;cursor:not-allowed;}
+
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--ink-soft);font-size:12px;}
+  .divider::before, .divider::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .btn-otp{
+    width:100%;background:var(--white);color:var(--navy);font-weight:700;
+    padding:12px 0;border-radius:8px;font-size:13.5px;border:1.5px solid var(--navy);
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn-otp:hover{background:var(--navy);color:var(--white);}
+
+  .sub-note{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);}
+  .sub-note a{color:var(--green);font-weight:600;}
+  .sub-note a:hover{text-decoration:underline;}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:var(--white);padding:13px 22px;border-radius:9px;
+    font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    display:flex;align-items:center;gap:8px;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- Brand panel -->
+  <div class="brand-panel">
+    <div class="brand-top"><span class="mark">MM</span>MyMart..</div>
+    <div class="brand-mid">
+      <div class="eyebrow">B2B Wholesale · 60,000+ Verified Sellers</div>
+      <h1>Bulk <span>one login</span>.</h1>
+      <p>Access buy requests, supplier quotes and your trade dashboard — all from one verified business account.</p>
+    </div>
+    <div class="brand-stats">
+      <div>60K+<span>Verified sellers</span></div>
+      <div>4.2M<span>Products listed</span></div>
+      <div>900+<span>Cities covered</span></div>
+    </div>
+  </div>
+
+  <!-- Form panel -->
+  <div class="form-panel">
+    <div class="form-card">
+
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Log In</button>
+        <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <div class="form-view active" id="viewLogin">
+        <div class="form-head">
+          <h2>Welcome back</h2>
+          <p>New to TradeMandi? <a href="#" onclick="switchTab('signup');return false;">Create a free account</a></p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field" id="loginIdField">
+            <label for="loginId">Mobile number or email</label>
+            <input type="text" id="loginId" placeholder="e.g. 98765 43210 or you@company.com">
+            <div class="error-msg">Enter a valid mobile number or email address.</div>
+          </div>
+
+          <div class="field" id="loginPassField">
+            <label for="loginPass">Password</label>
+            <div class="input-shell">
+              <input type="password" id="loginPass" placeholder="Enter your password">
+              <button type="button" class="toggle-pass" onclick="togglePass('loginPass', this)">Show</button>
+            </div>
+            <div class="error-msg">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="field-meta">
+            <label class="remember"><input type="checkbox"> Remember me</label>
+            <a class="forgot" href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary">Log In</button>
+        </form>
+
+        <div class="divider">or</div>
+        <button type="button" class="btn-otp" onclick="showToast('OTP sent to your registered mobile number')">Log In with OTP instead</button>
+
+        <p class="sub-note">By logging in, you agree to TradeMandi's <a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
+      </div>
+
+      <!-- SIGNUP VIEW -->
+      <div class="form-view" id="viewSignup">
+        <div class="form-head">
+          <h2>Create your free account</h2>
+          <p>Already registered? <a href="#" onclick="switchTab('login');return false;">Log in</a></p>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="field" id="companyField">
+            <label for="companyName">Business / Company name</label>
+            <input type="text" id="companyName" placeholder="e.g. Shree Ram Textiles">
+            <div class="error-msg">Please enter your business name.</div>
+          </div>
+
+          <div class="row-2">
+            <div class="field" id="fullNameField">
+              <label for="fullName">Contact person</label>
+              <input type="text" id="fullName" placeholder="Full name">
+              <div class="error-msg">Please enter your name.</div>
+            </div>
+            <div class="field" id="signupMobileField">
+              <label for="signupMobile">Mobile number</label>
+              <input type="text" id="signupMobile" placeholder="10-digit number">
+              <div class="error-msg">Enter a valid 10-digit number.</div>
+            </div>
+          </div>
+
+          <div class="field" id="signupEmailField">
+            <label for="signupEmail">Email address</label>
+            <input type="text" id="signupEmail" placeholder="you@company.com">
+            <div class="error-msg">Enter a valid email address.</div>
+          </div>
+
+          <div class="row-2">
+            <div class="field" id="businessTypeField">
+              <label for="businessType">I want to</label>
+              <select id="businessType">
+                <option value="">Select one</option>
+                <option value="buy">Buy in bulk</option>
+                <option value="sell">Sell wholesale</option>
+                <option value="both">Buy &amp; sell</option>
+              </select>
+              <div class="error-msg">Please select an option.</div>
+            </div>
+            <div class="field" id="cityField">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="e.g. Kanpur">
+              <div class="error-msg">Please enter your city.</div>
+            </div>
+          </div>
+
+          <div class="field" id="signupPassField">
+            <label for="signupPass">Create password</label>
+            <div class="input-shell">
+              <input type="password" id="signupPass" placeholder="At least 6 characters">
+              <button type="button" class="toggle-pass" onclick="togglePass('signupPass', this)">Show</button>
+            </div>
+            <div class="error-msg">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="terms-row">
+            <input type="checkbox" id="agreeTerms">
+            <label for="agreeTerms">I agree to TradeMandi's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>, and consent to be contacted regarding my requirements.</label>
+          </div>
+
+          <button type="submit" class="btn-primary">Create Free Account</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<script>
+  function switchTab(tab){
+    const isLogin = tab === 'login';
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+    document.getElementById('viewLogin').classList.toggle('active', isLogin);
+    document.getElementById('viewSignup').classList.toggle('active', !isLogin);
+    document.title = (isLogin ? 'Log In' : 'Sign Up') + ' — TradeMandi';
+  }
+
+  function togglePass(id, btn){
+    const input = document.getElementById(id);
+    const isPass = input.type === 'password';
+    input.type = isPass ? 'text' : 'password';
+    btn.textContent = isPass ? 'Hide' : 'Show';
+  }
+
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=> toast.classList.remove('show'), 3200);
+  }
+
+  function setError(fieldId, hasError){
+    const field = document.getElementById(fieldId);
+    field.classList.toggle('has-error', hasError);
+    const input = field.querySelector('input, select');
+    if(input) input.classList.toggle('error', hasError);
+  }
+
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isValidMobile(v){ return /^[6-9]\d{9}$/.test(v.replace(/\D/g,'').slice(-10)); }
+
+  // ---- Login form ----
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const idVal = document.getElementById('loginId').value.trim();
+    const passVal = document.getElementById('loginPass').value;
+    let valid = true;
+
+    const idOk = idVal.length > 0 && (isValidEmail(idVal) || isValidMobile(idVal));
+    setError('loginIdField', !idOk);
+    if(!idOk) valid = false;
+
+    const passOk = passVal.length >= 6;
+    setError('loginPassField', !passOk);
+    if(!passOk) valid = false;
+
+    if(valid){
+      showToast('Logged in successfully — redirecting to your dashboard...');
+      this.reset();
+    }
+  });
+
+  // ---- Signup form ----
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const company = document.getElementById('companyName').value.trim();
+    setError('companyField', company.length === 0);
+    if(company.length === 0) valid = false;
+
+    const fullName = document.getElementById('fullName').value.trim();
+    setError('fullNameField', fullName.length === 0);
+    if(fullName.length === 0) valid = false;
+
+    const mobile = document.getElementById('signupMobile').value.trim();
+    const mobileOk = isValidMobile(mobile);
+    setError('signupMobileField', !mobileOk);
+    if(!mobileOk) valid = false;
+
+    const email = document.getElementById('signupEmail').value.trim();
+    const emailOk = isValidEmail(email);
+    setError('signupEmailField', !emailOk);
+    if(!emailOk) valid = false;
+
+    const businessType = document.getElementById('businessType').value;
+    setError('businessTypeField', businessType === '');
+    if(businessType === '') valid = false;
+
+    const city = document.getElementById('city').value.trim();
+    setError('cityField', city.length === 0);
+    if(city.length === 0) valid = false;
+
+    const pass = document.getElementById('signupPass').value;
+    const passOk = pass.length >= 6;
+    setError('signupPassField', !passOk);
+    if(!passOk) valid = false;
+
+    const terms = document.getElementById('agreeTerms').checked;
+    if(!terms){
+      showToast('Please accept the Terms of Use to continue');
+      valid = false;
+    }
+
+    if(valid){
+      showToast('Account created — welcome to TradeMandi!');
+      this.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
