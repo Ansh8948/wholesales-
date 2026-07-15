@@ -36,7 +36,7 @@ body{
     padding:18px 30px;
     text-align:center;
     background:linear-gradient(135deg,#ffffff,#f5f7ff);
-    border:3px solid #e5b0e1;
+    border:3px solid #319dbe;
     border-radius:60px;
     box-shadow:0 10px 30px rgba(37,99,235,.2);
     position:relative;
@@ -50,7 +50,7 @@ body{
     position:absolute;
     width:18px;
     height:18px;
-    background:#d49bf0;
+    background:#132038;
     border-radius:50%;
     left:20px;
     top:50%;
@@ -63,7 +63,7 @@ body{
     position:absolute;
     width:18px;
     height:18px;
-    background:#c387c1;
+    background:#132038;
     border-radius:50%;
     right:20px;
     top:50%;

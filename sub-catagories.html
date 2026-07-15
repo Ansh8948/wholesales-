@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shoes - Sub Category</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: #7786a2;
+  }
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .filter-btn.active {
+    background-color: #212529 !important;
+    color: #fff !important;
+    border-color: #212529 !important;
+  }
+  .brand-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: transform .2s ease, box-shadow .2s ease;
+    height: 100%;
+  }
+  .brand-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  }
+  .brand-logo-wrap {
+    background: #fff;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #eee;
+  }
+  .brand-logo-wrap img {
+    max-height: 55px;
+    max-width: 70%;
+    object-fit: contain;
+  }
+  .product-img-wrap {
+    background: #f0f0f3;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .product-img-wrap img {
+    max-height: 160px;
+    max-width: 90%;
+    object-fit: contain;
+  }
+  .badge-discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+  .badge-stock {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  .rating-stars i {
+    color: #ffb400;
+    font-size: 0.9rem;
+  }
+  .old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9rem;
+  }
+  .card-footer-custom {
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+  }
+  .empty-state {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+
+<!-- Page Header -->
+<div class="container mt-4">
+  
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="fw-bold mb-0">Nike & Adidass</h2>
+      <small class="text-muted" id="resultCount">Showing all products</small>
+    </div>
+
+    <div class="d-flex gap-2 mt-2 mt-md-0">
+      <select id="sortSelect" class="form-select form-select-sm">
+        <option value="default">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Rating: High to Low</option>
+      </select>
+      <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search products...">
+    </div>
+  </div>
+
+  <!-- Brand Filter Buttons -->
+  <div class="d-flex flex-wrap gap-2 mb-4" id="filterBtns">
+    <button class="btn btn-outline-dark btn-sm filter-btn active" data-brand="all">All Brands</button>
+    <button class="btn btn-outline-dark btn-sm filter-btn" data-brand="Nike">Nike</button>
+    <button class="btn btn-outline-dark btn-sm filter-btn" data-brand="Puma">Puma</button>
+    <button class="btn btn-outline-dark btn-sm filter-btn" data-brand="Adidas">Adidas</button>
+    <button class="btn btn-outline-dark btn-sm filter-btn" data-brand="Reebok">Reebok</button>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="row g-4" id="productGrid"></div>
+
+  <div class="empty-state text-center py-5" id="emptyState">
+    <i class="bi bi-search fs-1 text-muted"></i>
+    <p class="text-muted mt-2">No products match your filter/search.</p>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ---------- Product Data ----------
+const products = [
+  {
+    id: 1,
+    brand: "Nike",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hvZXN8ZW58MHx8MHx8fDA%3D",
+    name: "Air Max 270",
+    category: "Running Shoes",
+    price: 12995,
+    oldPrice: 15995,
+    rating: 4.5,
+    reviews: 1284,
+    stock: "In Stock",
+    colors: ["Black", "White", "Red"],
+    description: "The Nike Air Max 270 delivers visible cushioning under every step with a large Max Air unit for all-day comfort."
+  },
+  {
+    id: 2,
+    brand: "Puma",
+    logo: "https://upload.wikimedia.org/wikipedia/en/d/da/Puma_complete_logo.svg",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJcQ92aR4ItoZzDOLC83c-jM_YkR9-4nMzzJyecv2A2g&s=10",
+    name: "RS-X Efekt",
+    category: "Sneakers",
+    price: 8999,
+    oldPrice: 10999,
+    rating: 4.2,
+    reviews: 542,
+    stock: "In Stock",
+    colors: ["Grey", "Blue"],
+    description: "Bold, chunky and street-ready, the Puma RS-X Efekt combines retro-running style with modern comfort tech."
+  },
+  {
+    id: 3,
+    brand: "Adidas",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hvZXN8ZW58MHx8MHx8fDA%3D",
+    name: "Ultraboost Light",
+    category: "Running Shoes",
+    price: 15999,
+    oldPrice: 17999,
+    rating: 4.7,
+    reviews: 987,
+    stock: "Only 3 left",
+    colors: ["Black", "Core White"],
+    description: "The lightest Ultraboost ever, engineered with Light BOOST midsole for incredible energy return."
+  },
+  {
+    id: 4,
+    brand: "Reebok",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Reebok_2019_logo.svg",
+    image: "https://www.shutterstock.com/image-photo/tan-leather-oxford-brogue-shoes-260nw-2492454723.jpg",
+    name: "Classic Leather",
+    category: "Lifestyle Shoes",
+    price: 6499,
+    oldPrice: 7499,
+    rating: 4.0,
+    reviews: 321,
+    stock: "In Stock",
+    colors: ["White"],
+    description: "A timeless silhouette crafted from soft leather, the Classic Leather has been a street style icon for decades."
+  },
+  {
+    id: 5,
+    brand: "Nike",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg",
+    image: "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTzhlxqhC7GUo6pNav-rDSjqfKIsMv0oVGH2ciVfp3xUdxcnrFUpU5NYMnsrX1x5zKQaLfKQkz6Q3mdm_zWNo3lQvvpfGn2zYnfTGbp2vT-l9eMbPSDuieO4ias5SMAKlApePhemw&usqp=CAc",
+    name: "Pegasus 40",
+    category: "Running Shoes",
+    price: 10995,
+    oldPrice: 10995,
+    rating: 4.6,
+    reviews: 2011,
+    stock: "In Stock",
+    colors: ["Black", "Volt"],
+    description: "A springy, responsive ride built on decades of Pegasus innovation, made for everyday miles."
+  },
+  {
+    id: 6,
+    brand: "Puma",
+    logo: "https://upload.wikimedia.org/wikipedia/en/d/da/Puma_complete_logo.svg",
+    image: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/380765/02/sv01/fnd/IND/fmt/png",
+    name: "Velocity Nitro 2",
+    category: "Running Shoes",
+    price: 7999,
+    oldPrice: 8999,
+    rating: 4.1,
+    reviews: 198,
+    stock: "In Stock",
+    colors: ["Blue", "Orange"],
+    description: "NITRO foam cushioning delivers a lightweight, propulsive ride for daily training runs."
+  }
+];
+
+let activeBrand = "all";
+let searchTerm = "";
+let sortBy = "default";
+
+const grid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
+
+function renderStars(rating) {
+  let stars = "";
+  for (let i = 1; i <= 5; i++) {
+    if (rating >= i) stars += '<i class="bi bi-star-fill"></i>';
+    else if (rating >= i - 0.5) stars += '<i class="bi bi-star-half"></i>';
+    else stars += '<i class="bi bi-star"></i>';
+  }
+  return stars;
+}
+
+function formatPrice(p) {
+  return '₹' + p.toLocaleString('en-IN');
+}
+
+function discountPercent(price, oldPrice) {
+  if (oldPrice <= price) return 0;
+  return Math.round(((oldPrice - price) / oldPrice) * 100);
+}
+
+function renderProducts() {
+  let list = products.filter(p => {
+    const matchesBrand = activeBrand === "all" || p.brand === activeBrand;
+    const matchesSearch = (p.name + p.brand + p.category).toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesBrand && matchesSearch;
+  });
+
+  if (sortBy === "price-low") list.sort((a, b) => a.price - b.price);
+  else if (sortBy === "price-high") list.sort((a, b) => b.price - a.price);
+  else if (sortBy === "rating") list.sort((a, b) => b.rating - a.rating);
+
+  grid.innerHTML = "";
+
+  if (list.length === 0) {
+    emptyState.style.display = "block";
+  } else {
+    emptyState.style.display = "none";
+  }
+
+  resultCount.textContent = `Showing ${list.length} of ${products.length} products`;
+
+  list.forEach(p => {
+    const discount = discountPercent(p.price, p.oldPrice);
+    const col = document.createElement('div');
+    col.className = "col-sm-6 col-md-4 col-lg-3";
+    col.innerHTML = `
+      <div class="card brand-card">
+        <div class="brand-logo-wrap">
+          <img src="${p.logo}" alt="${p.brand} logo" loading="lazy">
+        </div>
+        <div class="product-img-wrap">
+          ${discount > 0 ? `<span class="badge bg-danger badge-discount">-${discount}%</span>` : ""}
+          <span class="badge bg-secondary badge-stock">${p.stock}</span>
+          <img src="${p.image}" alt="${p.name}" loading="lazy"
+               onerror="this.src='https://placehold.co/300x220?text=${encodeURIComponent(p.name)}'">
+        </div>
+        <div class="card-body pb-2">
+          <div class="d-flex justify-content-between align-items-start">
+            <h6 class="card-title fw-bold mb-1">${p.name}</h6>
+          </div>
+          <p class="text-muted small mb-1">${p.category}</p>
+          <div class="rating-stars mb-1">
+            ${renderStars(p.rating)}
+            <span class="text-muted small ms-1">${p.rating} (${p.reviews})</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-bold fs-6">${formatPrice(p.price)}</span>
+            ${discount > 0 ? `<span class="old-price">${formatPrice(p.oldPrice)}</span>` : ""}
+          </div>
+        </div>
+        <div class="card-footer-custom d-flex gap-2 p-2">
+          <button class="btn btn-dark btn-sm w-100" onclick="openModal(${p.id})">
+            <i class="bi bi-eye"></i> View Details
+          </button>
+          <button class="btn btn-outline-dark btn-sm" onclick="addToCart(${p.id})">
+            <i class="bi bi-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(col);
+  });
+}
+
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  const discount = discountPercent(p.price, p.oldPrice);
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="${p.logo}" style="height:28px" alt="${p.brand}">
+        <h5 class="modal-title mb-0">${p.name}</h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+    <div class="modal-body">
+      <div class="row g-3">
+        <div class="col-md-5 text-center">
+          <img src="${p.image}" class="img-fluid" alt="${p.name}"
+               onerror="this.src='https://placehold.co/300x220?text=${encodeURIComponent(p.name)}'">
+        </div>
+        <div class="col-md-7">
+          <span class="badge bg-dark mb-2">${p.brand}</span>
+          <p class="text-muted mb-1">${p.category}</p>
+          <div class="rating-stars mb-2">${renderStars(p.rating)}
+            <span class="text-muted small ms-1">${p.rating} out of 5 (${p.reviews} reviews)</span>
+          </div>
+          <h4 class="fw-bold">${formatPrice(p.price)}
+            ${discount > 0 ? `<small class="old-price ms-2">${formatPrice(p.oldPrice)}</small>
+            <span class="badge bg-danger ms-1">${discount}% OFF</span>` : ""}
+          </h4>
+          <p class="mt-2">${p.description}</p>
+          <p class="mb-1"><strong>Available colors:</strong> ${p.colors.join(", ")}</p>
+          <p class="mb-0"><strong>Availability:</strong> <span class="text-success">${p.stock}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      <button class="btn btn-dark" onclick="addToCart(${p.id})"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+    </div>
+  `;
+  new bootstrap.Modal(document.getElementById('productModal')).show();
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  alert(`${p.brand} ${p.name} added to cart!`);
+}
+
+// ---------- Event Listeners ----------
+document.getElementById('filterBtns').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeBrand = btn.dataset.brand;
+  renderProducts();
+});
+
+document.getElementById('sortSelect').addEventListener('change', e => {
+  sortBy = e.target.value;
+  renderProducts();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value;
+  renderProducts();
+});
+
+// Initial render
+renderProducts();
+</script>
+
+</body>
+</html>

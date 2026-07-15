@@ -1,394 +1,1124 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeMandi — India's B2B Wholesale Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<style>
-  
-  :root{
-    --navy:#132038;
-    --navy-2:#1c2f4f;
-    --paper:#F6F4EE;
-    --paper-2:#EFEBE0;
-    --amber:#E8992E;
-    --amber-2:#c97e1b;
-    --green:#1F7A4D;
-    --green-2:#e7f3ec;
-    --ink:#20242c;
-    --ink-soft:#565f6d;
-    --line:#dcd6c6;
-    --white:#ffffff;
-    --radius:10px;
-    --disp:'Archivo', sans-serif;
-    --body:'Source Sans 3', sans-serif;
-    --mono:'IBM Plex Mono', monospace;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    font-family:var(--body);
-    background:var(--paper);
-    color:var(--ink);
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
-  button{font-family:inherit;cursor:pointer;border:none;}
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
-  }
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMart.. — India's B2B Wholesale Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #132038;
+      --navy-2: #1c2f4f;
+      --paper: #F6F4EE;
+      --paper-2: #EFEBE0;
+      --amber: #E8992E;
+      --amber-2: #c97e1b;
+      --green: #1F7A4D;
+      --green-2: #e7f3ec;
+      --ink: #20242c;
+      --ink-soft: #565f6d;
+      --line: #dcd6c6;
+      --white: #ffffff;
+      --radius: 10px;
+      --disp: 'Archivo', sans-serif;
+      --body: 'Source Sans 3', sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+    }
 
-  /* ---------- Utility bar ---------- */
-  .utility-bar{background:var(--navy);color:#c9d2e0;font-size:12.5px;}
-  .utility-bar .wrap{display:flex;justify-content:space-between;align-items:center;height:34px;}
-  .utility-bar .left, .utility-bar .right{display:flex;gap:18px;align-items:center;}
-  .utility-bar a{opacity:.9;}
-  .utility-bar a:hover{opacity:1;text-decoration:underline;}
-  .utility-bar .dot{width:5px;height:5px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:6px;}
+    * {
+      box-sizing: border-box;
+    }
 
-  /* ---------- Header ---------- */
-  header.main{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
-  header.main .inner{display:flex;align-items:center;gap:28px;padding:16px 24px;}
-  .logo{font-family:var(--disp);font-weight:900;font-size:24px;letter-spacing:-0.02em;color:var(--navy);display:flex;align-items:center;gap:8px;white-space:nowrap;}
-  .logo .mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--amber),var(--amber-2));display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:900;font-size:15px;}
-  .search-shell{flex:1;display:flex;border:2px solid var(--navy);border-radius:8px;overflow:hidden;height:46px;}
-  .search-shell select{border:none;background:var(--paper-2);padding:0 12px;font-size:13.5px;font-family:inherit;color:var(--ink);border-right:1px solid var(--line);max-width:150px;}
-  .search-shell input{border:none;flex:1;padding:0 14px;font-size:14.5px;font-family:inherit;outline:none;}
-  .search-shell button{background:var(--navy);color:var(--white);padding:0 22px;font-weight:600;font-size:14px;letter-spacing:.02em;}
-  .search-shell button:hover{background:var(--navy-2);}
-  .head-actions{display:flex;align-items:center;gap:16px;white-space:nowrap;}
-  .btn-post{background:var(--amber);color:var(--navy);font-weight:700;padding:11px 18px;border-radius:8px;font-size:13.5px;}
-  .btn-post:hover{background:var(--amber-2);}
-  .head-login{font-size:13.5px;font-weight:600;color:var(--navy);}
+    html {
+      scroll-behavior: smooth;
+    }
 
-  @media (max-width:920px){
-    header.main .inner{flex-wrap:wrap;}
-    .search-shell{order:3;width:100%;}
-    .head-actions{margin-left:auto;}
-  }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* ---------- Hero ---------- */
-  .hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden;}
-  .hero::before{
-    content:"";position:absolute;inset:0;
-    background-image:
-      radial-gradient(circle at 85% 15%, rgba(232,153,46,.16), transparent 45%),
-      radial-gradient(circle at 10% 90%, rgba(31,122,77,.18), transparent 40%);
-    pointer-events:none;
-  }
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;padding:56px 24px 64px;align-items:start;}
-  @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;}}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-  .eyebrow::before{content:"";width:24px;height:1px;background:var(--amber);}
-  h1.hero-h{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-0.02em;margin:0 0 18px;}
-  h1.hero-h span{color:var(--amber);}
-  .hero-sub{font-size:16.5px;line-height:1.6;color:#c3cbdb;max-width:520px;margin:0 0 30px;}
-  .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
-  .btn-primary{background:var(--amber);color:var(--navy);font-weight:700;padding:14px 26px;border-radius:8px;font-size:15px;}
-  .btn-primary:hover{background:var(--amber-2);}
-  .btn-ghost{background:transparent;color:var(--white);font-weight:600;padding:14px 24px;border-radius:8px;font-size:15px;border:1.5px solid rgba(255,255,255,.35);}
-  .btn-ghost:hover{border-color:var(--white);}
-  .hero-trust{display:flex;gap:28px;flex-wrap:wrap;}
-  .hero-trust div{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--white);}
-  .hero-trust span{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:#9aa6ba;margin-top:2px;}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* Signature element: live RFQ ticker */
-  .rfq-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px;backdrop-filter:blur(2px);}
-  .rfq-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-  .rfq-head h3{font-family:var(--disp);font-size:14px;font-weight:700;margin:0;letter-spacing:.02em;text-transform:uppercase;color:#dfe4ee;}
-  .live-dot{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:#7fd9a8;}
-  .live-dot i{width:7px;height:7px;border-radius:50%;background:#3ecb7c;display:inline-block;animation:pulse 1.6s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-  .rfq-list{display:flex;flex-direction:column;gap:0;height:290px;overflow:hidden;position:relative;mask-image:linear-gradient(to bottom, transparent, black 8%, black 90%, transparent);}
-  .rfq-track{display:flex;flex-direction:column;gap:10px;animation:scrollUp 22s linear infinite;}
-  .hero:hover .rfq-track{animation-play-state:paused;}
-  @keyframes scrollUp{0%{transform:translateY(0);}100%{transform:translateY(-50%);}}
-  .rfq-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:12px 14px;font-size:13px;}
-  .rfq-item .qty{font-family:var(--mono);color:var(--amber);font-weight:600;font-size:12.5px;}
-  .rfq-item .place{color:#8f9ab0;font-size:11.5px;margin-top:3px;}
-  .rfq-item .tag{display:inline-block;background:rgba(63,203,124,.15);color:#6fe0a0;font-size:10px;font-family:var(--mono);padding:2px 7px;border-radius:20px;margin-left:8px;}
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-  /* ---------- Category strip ---------- */
-  .cat-section{padding:56px 0 20px;}
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:10px;}
-  .section-head h2{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-0.01em;margin:0;color:var(--navy);}
-  .section-head p{margin:4px 0 0;color:var(--ink-soft);font-size:14px;}
-  .see-all{font-size:13.5px;font-weight:600;color:var(--green);border-bottom:1px solid var(--green);padding-bottom:1px;}
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
-  @media (max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr);}}
-  @media (max-width:520px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
-  .cat-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;}
-  .cat-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(19,32,56,.08);border-color:#c9c1a4;}
-  .cat-icon{width:46px;height:46px;border-radius:10px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px;}
-  .cat-card b{display:block;font-size:13.5px;font-weight:700;color:var(--navy);}
-  .cat-card small{color:var(--ink-soft);font-size:11.5px;}
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
 
-  /* ---------- How it works ---------- */
-  .how-section{background:var(--white);padding:64px 0;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;position:relative;}
-  @media (max-width:800px){.how-grid{grid-template-columns:1fr;gap:28px;}}
-  .how-step{padding:0 26px;position:relative;}
-  .how-step:not(:first-child)::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line);}
-  @media (max-width:800px){.how-step:not(:first-child)::before{display:none;}}
-  .how-step .num{font-family:var(--mono);color:var(--amber-2);font-weight:600;font-size:13px;margin-bottom:10px;}
-  .how-step h4{font-family:var(--disp);font-size:18px;font-weight:700;margin:0 0 8px;color:var(--navy);}
-  .how-step p{color:var(--ink-soft);font-size:14px;line-height:1.6;margin:0;}
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
-  /* ---------- Suppliers ---------- */
-  .sup-section{padding:60px 0;}
-  .sup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  @media (max-width:900px){.sup-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:520px){.sup-grid{grid-template-columns:1fr;}}
-  .sup-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
-  .sup-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;}
-  .sup-logo{width:44px;height:44px;border-radius:8px;background:var(--navy);color:var(--white);font-family:var(--disp);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
-  .sup-top h5{margin:0 0 3px;font-size:14.5px;font-weight:700;color:var(--navy);font-family:var(--disp);}
-  .sup-top span{font-size:12px;color:var(--ink-soft);}
-  .verified{display:inline-flex;align-items:center;gap:4px;background:var(--green-2);color:var(--green);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-top:6px;}
-  .sup-desc{font-size:13px;color:var(--ink-soft);line-height:1.55;margin:10px 0 14px;}
-  .sup-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;}
-  .sup-foot .rating{font-family:var(--mono);font-size:12.5px;color:var(--amber-2);font-weight:600;}
-  .sup-foot button{background:var(--paper-2);color:var(--navy);font-size:12px;font-weight:700;padding:7px 12px;border-radius:6px;}
-  .sup-foot button:hover{background:var(--navy);color:var(--white);}
+    /* ---------- Utility bar ---------- */
+    .utility-bar {
+      background: var(--navy);
+      color: #c9d2e0;
+      font-size: 12.5px;
+    }
 
-  /* ---------- Stats band ---------- */
-  .stats-band{background:var(--navy);color:var(--white);padding:40px 0;}
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
-  @media (max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
-  .stats-grid b{display:block;font-family:var(--disp);font-size:30px;font-weight:800;color:var(--amber);}
-  .stats-grid span{font-size:12.5px;color:#a9b3c6;letter-spacing:.02em;}
+    .utility-bar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 34px;
+    }
 
-  /* ---------- Sell CTA ---------- */
-  .sell-cta{padding:70px 0;}
-  .sell-box{background:linear-gradient(120deg,#16243d,#1f3355);border-radius:18px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;color:var(--white);}
-  .sell-box h3{font-family:var(--disp);font-size:26px;font-weight:800;margin:0 0 8px;max-width:480px;}
-  .sell-box p{color:#c3cbdb;font-size:14.5px;max-width:460px;margin:0;}
+    .utility-bar .left,
+    .utility-bar .right {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
 
-  /* ---------- Footer ---------- */
-  footer{background:#0e1928;color:#95a1b6;padding:52px 0 24px;font-size:13.5px;}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:26px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.08);}
-  @media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr);}}
-  .foot-grid h6{color:var(--white);font-family:var(--disp);font-size:13px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 14px;}
-  .foot-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;}
-  .foot-grid a:hover{color:var(--white);}
-  .foot-bottom{display:flex;justify-content:space-between;padding-top:20px;flex-wrap:wrap;gap:10px;font-size:12.5px;}
-  .foot-logo{font-family:var(--disp);font-weight:900;color:var(--white);font-size:17px;margin-bottom:10px;}
-</style>
+    .utility-bar a {
+      opacity: .9;
+    }
+
+    .utility-bar a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .utility-bar .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* ---------- Header ---------- */
+    header.main {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    header.main .inner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 16px 24px;
+    }
+
+    .logo {
+      font-family: var(--disp);
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .logo .mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .search-shell {
+      flex: 1;
+      display: flex;
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      overflow: hidden;
+      height: 46px;
+    }
+
+    .search-shell select {
+      border: none;
+      background: var(--paper-2);
+      padding: 0 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+      max-width: 150px;
+    }
+
+    .search-shell input {
+      border: none;
+      flex: 1;
+      padding: 0 14px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-shell button {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0 22px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .02em;
+    }
+
+    .search-shell button:hover {
+      background: var(--navy-2);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      white-space: nowrap;
+    }
+
+    .btn-post {
+      background: var(--amber-2);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .btn-post:hover {
+      background: var(--amber-2);
+    }
+
+    .head-login {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    @media (max-width:920px) {
+      header.main .inner {
+        flex-wrap: wrap;
+      }
+
+      .search-shell {
+        order: 3;
+        width: 100%;
+      }
+
+      .head-actions {
+        margin-left: auto;
+      }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(232, 153, 46, .16), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(31, 122, 77, .18), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero .wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      padding: 56px 24px 64px;
+      align-items: start;
+    }
+
+    @media (max-width:900px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    h1.hero-h {
+      font-family: var(--disp);
+      font-weight: 800;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+
+    h1.hero-h span {
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: #c3cbdb;
+      max-width: 520px;
+      margin: 0 0 30px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      background: var(--amber-2);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-2);
+    }
+    .btn-primary:focus {
+    color: #fff;
+    background-color: var(--amber-2) !important;
+    border-color:var(--amber-2) ;
+    border: 1.5px solid rgba(159, 75, 75, 0.35);
+    box-shadow: 0 0 0 .25rem var(--amber-2);
+}
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      border: 1.5px solid rgba(255, 255, 255, .35);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--white);
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust div {
+      font-family: var(--disp);
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--white);
+    }
+
+    .hero-trust span {
+      display: block;
+      font-family: var(--body);
+      font-weight: 400;
+      font-size: 12px;
+      color: #9aa6ba;
+      margin-top: 2px;
+    }
+
+    /* Signature element: live RFQ ticker */
+    .rfq-panel {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(2px);
+    }
+
+    .rfq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .rfq-head h3 {
+      font-family: var(--disp);
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: #dfe4ee;
+    }
+
+    .live-dot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #7fd9a8;
+    }
+
+    .live-dot i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3ecb7c;
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .35;
+      }
+    }
+
+    .rfq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      height: 290px;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, transparent, black 8%, black 90%, transparent);
+    }
+
+    .rfq-track {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: scrollUp 22s linear infinite;
+    }
+
+    .hero:hover .rfq-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollUp {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-50%);
+      }
+    }
+
+    .rfq-item {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .rfq-item .qty {
+      font-family: var(--mono);
+      color: var(--amber);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .rfq-item .place {
+      color: #8f9ab0;
+      font-size: 11.5px;
+      margin-top: 3px;
+    }
+
+    .rfq-item .tag {
+      display: inline-block;
+      background: rgba(63, 203, 124, .15);
+      color: #6fe0a0;
+      font-size: 10px;
+      font-family: var(--mono);
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+
+    /* ---------- Category strip ---------- */
+    .cat-section {
+      padding: 56px 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-head h2 {
+      font-family: var(--disp);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .see-all {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--green);
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 1px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width:900px) {
+      .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width:520px) {
+      .cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(19, 32, 56, .08);
+      border-color: #c9c1a4;
+    }
+
+    .cat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--paper-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 20px;
+    }
+
+    .cat-card b {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cat-card small {
+      color: var(--ink-soft);
+      font-size: 11.5px;
+    }
+
+    /* ---------- How it works ---------- */
+    .how-section {
+      background: var(--white);
+      padding: 64px 0;
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 34px;
+      position: relative;
+    }
+
+    @media (max-width:800px) {
+      .how-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    .how-step {
+      padding: 0 26px;
+      position: relative;
+    }
+
+    .how-step:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    @media (max-width:800px) {
+      .how-step:not(:first-child)::before {
+        display: none;
+      }
+    }
+
+    .how-step .num {
+      font-family: var(--mono);
+      color: var(--amber-2);
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .how-step h4 {
+      font-family: var(--disp);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    .how-step p {
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ---------- Suppliers ---------- */
+    .sup-section {
+      padding: 60px 0;
+    }
+
+    .sup-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width:900px) {
+      .sup-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width:520px) {
+      .sup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sup-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .sup-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .sup-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--disp);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .sup-top h5 {
+      margin: 0 0 3px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      font-family: var(--disp);
+    }
+
+    .sup-top span {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--green-2);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+
+    .sup-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin: 10px 0 14px;
+    }
+
+    .sup-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .sup-foot .rating {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--amber-2);
+      font-weight: 600;
+    }
+
+    .sup-foot button {
+      background: var(--paper-2);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 6px;
+    }
+
+    .sup-foot button:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ---------- Stats band ---------- */
+    .stats-band {
+      background: var(--navy);
+      color: var(--white);
+      padding: 40px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    @media (max-width:700px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stats-grid b {
+      display: block;
+      font-family: var(--disp);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .stats-grid span {
+      font-size: 12.5px;
+      color: #a9b3c6;
+      letter-spacing: .02em;
+    }
+
+    /* ---------- Sell CTA ---------- */
+    .sell-cta {
+      padding: 70px 0;
+    }
+
+    .sell-box {
+      background: linear-gradient(120deg, #16243d, #1f3355);
+      border-radius: 18px;
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      color: var(--white);
+    }
+
+    .sell-box h3 {
+      font-family: var(--disp);
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      max-width: 480px;
+    }
+
+    .sell-box p {
+      color: #c3cbdb;
+      font-size: 14.5px;
+      max-width: 460px;
+      margin: 0;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #0e1928;
+      color: #95a1b6;
+      padding: 52px 0 24px;
+      font-size: 13.5px;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr;
+      gap: 26px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    @media (max-width:900px) {
+      .foot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .foot-grid h6 {
+      color: var(--white);
+      font-family: var(--disp);
+      font-size: 13px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    .foot-grid ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .foot-grid a:hover {
+      color: var(--white);
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .foot-logo {
+      font-family: var(--disp);
+      font-weight: 900;
+      color: var(--white);
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="utility-bar">
-  <div class="wrap">
-    <div class="left">
-      <span><span class="dot"></span>Ship to: Kanpur, UP</span>
-      <a href="./seller.html">Become a Verified Seller</a>
-    </div>
-    <div class="right">
-      <a href="#">Help Center</a>
-      <a href="#">Track RFQ</a>
-      <a href="#">English</a>
-    </div>
-  </div>
-</div>
-
-<header class="main">
-  <div class="inner">
-    <div class="logo"><span class="mark">MM</span>MyMart..</div>
-    <div class="search-shell">
-      <select>
-        <option>All Categories</option>
-        <option>Textiles & Apparel</option>
-        <option>Industrial Machinery</option>
-        <option>Agro & Food</option>
-        <option>Electronics</option>
-        <option>Chemicals</option>
-        <option>Packaging</option>  
-      </select>
-      <input type="text" placeholder="Search products, suppliers, HSN codes...">
-      <button>Search</button>
-    </div>
-    <div class="head-actions">
-      <a class="head-login" href="./login.html">Log In</a>
-      <button class="btn-post">Post Buy Requirement</button>
-    </div>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">B2B Wholesale · 60,000+ Verified Sellers</div>
-      <h1 class="hero-h">Source in bulk.<br>Sell in <span>volume</span>.</h1>
-      <p class="hero-sub">Connect directly with manufacturers, wholesalers and exporters across India. Post one requirement and get quotes from up to 5 verified suppliers within 24 hours.</p>
-      <div class="hero-cta-row">
-        <button class="btn-primary">Post Your Requirement</button>
-        <button class="btn-ghost">Browse Categories</button>
+  <div class="utility-bar">
+    <div class="wrap">
+      <div class="left">
+        <span><span class="dot"></span>Ship to: Kanpur, UP</span>
+        <a href="./seller.html">Become a Verified Seller</a>
       </div>
-      <div class="hero-trust">
-        <div>60K+<span>Verified sellers</span></div>
-        <div>4.2M<span>Products listed</span></div>
-        <div>900+<span>Cities covered</span></div>
-        <div>18 yrs<span>In business</span></div>
-      </div>
-    </div>
-    <div class="rfq-panel">
-      <div class="rfq-head">
-        <h3>Live Buy Requests</h3>
-        <div class="live-dot"><i></i>LIVE</div>
-      </div>
-      <div class="rfq-list">
-        <div class="rfq-track" id="rfqTrack"></div>
+      <div class="right">
+        <a href="#">Help Center</a>
+        <a href="#">Track RFQ</a>
+        <a href="#">English</a>
       </div>
     </div>
   </div>
-</section>
 
-<section class="cat-section wrap">
-  <div class="section-head">
-    <div><h2>Browse by category</h2><p>Trusted supplier networks across every major trade</p></div>
-    <a class="see-all" href="./catagories.html">View all 40 categories →</a>
-  </div>
-  <div class="cat-grid" id="catGrid"></div>
-</section>
-
-<section class="how-section">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:0;">
-      <div><h2>How buying works</h2><p>From requirement to delivery, in three steps</p></div>
-    </div>
-    <div class="how-grid">
-      <div class="how-step">
-        <div class="num">STEP 01</div>
-        <h4>Post your requirement</h4>
-        <p>Tell us what you need — product, quantity, and delivery city. Takes under a minute.</p>
+  <header class="main">
+    <div class="inner">
+      <div class="logo"><span class="mark">MM</span>MyMart..</div>
+      <div class="search-shell">
+        <select>
+          <option>All Categories</option>
+          <option>Textiles & Apparel</option>
+          <option>Industrial Machinery</option>
+          <option>Agro & Food</option>
+          <option>Electronics</option>
+          <option>Chemicals</option>
+          <option>Packaging</option>
+        </select>
+        <input type="text" placeholder="Search products, suppliers, HSN codes...">
+        <button>Search</button>
       </div>
-      <div class="how-step">
-        <div class="num">STEP 02</div>
-        <h4>Compare verified quotes</h4>
-        <p>Receive price quotes from matched, verified suppliers directly to your inbox or phone.</p>
-      </div>
-      <div class="how-step">
-        <div class="num">STEP 03</div>
-        <h4>Negotiate and close</h4>
-        <p>Chat directly with sellers, confirm terms, and place your bulk order with confidence.</p>
+      <div class="head-actions">
+        <a class="btn btn-primary rounded-pill border-0" href="./login.html">Log-In</a>
+        <button class="btn btn-primary rounded-pill border-0">Post Buy Requirement</button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="sup-section wrap">
-  <div class="section-head">
-    <div><h2>Featured verified suppliers</h2><p>Businesses that have completed identity and trade verification</p></div>
-    <a class="see-all" href="#">See all suppliers →</a>
-  </div>
-  <div class="sup-grid" id="supGrid"></div>
-</section>
-
-<section class="stats-band">
-  <div class="wrap stats-grid">
-    <div><b>60,000+</b><span>Verified sellers</span></div>
-    <div><b>4.2M</b><span>Products listed</span></div>
-    <div><b>28,000</b><span>Daily buy requests</span></div>
-    <div><b>900+</b><span>Cities served</span></div>
-  </div>
-</section>
-
-<section class="sell-cta wrap">
-  <div class="sell-box">
-    <div>
-      <h3>Have a factory, mill, or warehouse? Start selling wholesale today.</h3>
-      <p>List your catalog, get discovered by verified buyers, and receive requirements matched to what you make.</p>
-    </div>
-    <button class="btn-primary">Register as a Seller</button>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <div class="foot-logo">TradeMandi</div>
-        <p style="max-width:220px;line-height:1.6;">India's B2B marketplace connecting bulk buyers with verified manufacturers and wholesalers.</p>
+        <div class="eyebrow">B2B Wholesale · 60,000+ Verified Sellers</div>
+        <h1 class="hero-h">Source in bulk.<br>Sell in <span>volume</span>.</h1>
+        <p class="hero-sub">Connect directly with manufacturers, wholesalers and exporters across India. Post one
+          requirement and get quotes from up to 5 verified suppliers within 24 hours.</p>
+        <div class="hero-cta-row">
+          <button class="btn-primary">Post Your Requirement</button>
+          <button class="btn-ghost">Browse Categories</button>
+        </div>
+        <div class="hero-trust">
+          <div>60K+<span>Verified sellers</span></div>
+          <div>4.2M<span>Products listed</span></div>
+          <div>900+<span>Cities covered</span></div>
+          <div>18 yrs<span>In business</span></div>
+        </div>
       </div>
-      <div>
-        <h6>For Buyers</h6>
-        <ul>
-          <li><a href="#">Post a Requirement</a></li>
-          <li><a href="#">Browse Categories</a></li>
-          <li><a href="#">Verified Sellers</a></li>
-          <li><a href="#">Track Enquiry</a></li>
-        </ul>
-      </div>
-      <div>
-        <h6>For Sellers</h6>
-        <ul>
-          <li><a href="#">Sell on TradeMandi</a></li>
-          <li><a href="#">Seller Dashboard</a></li>
-          <li><a href="#">Verification Process</a></li>
-          <li><a href="#">Pricing Plans</a></li>
-        </ul>
-      </div>
-      <div>
-        <h6>Company</h6>
-        <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Press</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h6>Stay updated</h6>
-        <p style="margin:0 0 10px;">Get sourcing tips and market trends in your inbox.</p>
+      <div class="rfq-panel">
+        <div class="rfq-head">
+          <h3>Live Buy Requests</h3>
+          <div class="live-dot"><i></i>LIVE</div>
+        </div>
+        <div class="rfq-list">
+          <div class="rfq-track" id="rfqTrack"></div>
+        </div>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 TradeMandi Pvt. Ltd. All rights reserved.</span>
-      <span>Terms · Privacy · Grievance Redressal</span>
+  </section>
+
+  <section class="cat-section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Browse by category</h2>
+        <p>Trusted supplier networks across every major trade</p>
+      </div>
+      <a class="see-all" href="./catagories.html">View all 40 categories →</a>
     </div>
-  </div>
-</footer>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
 
-<script>
-  const categories = [
-    {icon:"🧵",name:"Textiles & Apparel",count:"48,200 sellers"},
-    {icon:"⚙️",name:"Industrial Machinery",count:"31,500 sellers"},
-    {icon:"🌾",name:"Agro & Food Grains",count:"52,800 sellers"},
-    {icon:"🔌",name:"Electronics & Electricals",count:"39,100 sellers"},
-    {icon:"🧪",name:"Chemicals & Dyes",count:"22,700 sellers"},
-    {icon:"📦",name:"Packaging Material",count:"18,400 sellers"},
-    {icon:"🏗️",name:"Building & Construction",count:"27,600 sellers"},
-    {icon:"💊",name:"Pharma & Healthcare",count:"15,300 sellers"},
-    {icon:"🚗",name:"Auto Parts",count:"24,900 sellers"},
-    {icon:"🪑",name:"Furniture & Furnishing",count:"19,200 sellers"},
-    {icon:"💎",name:"Gems & Jewellery",count:"12,600 sellers"},
-    {icon:"🧴",name:"Cosmetics & Personal Care",count:"14,000 sellers"}
-  ];
-  const catGrid = document.getElementById('catGrid');
-  categories.forEach(c=>{
-    const el = document.createElement('div');
-    el.className='cat-card';
-    el.innerHTML = `<div class="cat-icon">${c.icon}</div><b>${c.name}</b><small>${c.count}</small>`;
-    catGrid.appendChild(el);
-  });
+  <section class="how-section">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0;">
+        <div>
+          <h2>How buying works</h2>
+          <p>From requirement to delivery, in three steps</p>
+        </div>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="num">STEP 01</div>
+          <h4>Post your requirement</h4>
+          <p>Tell us what you need — product, quantity, and delivery city. Takes under a minute.</p>
+        </div>
+        <div class="how-step">
+          <div class="num">STEP 02</div>
+          <h4>Compare verified quotes</h4>
+          <p>Receive price quotes from matched, verified suppliers directly to your inbox or phone.</p>
+        </div>
+        <div class="how-step">
+          <div class="num">STEP 03</div>
+          <h4>Negotiate and close</h4>
+          <p>Chat directly with sellers, confirm terms, and place your bulk order with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  const suppliers = [
-    {abbr:"SR",name:"Shree Ram Textiles",loc:"Surat, Gujarat",desc:"Manufacturer of cotton and blended fabrics, bulk export quality.",rating:"4.8"},
-    {abbr:"AE",name:"Apex Engg. Works",loc:"Ludhiana, Punjab",desc:"Precision machine parts and industrial tooling since 1994.",rating:"4.6"},
-    {abbr:"KA",name:"Krishna Agro Foods",loc:"Indore, MP",desc:"Wholesale grains, pulses and spices sourced direct from farms.",rating:"4.9"},
-    {abbr:"VE",name:"Vivid Electricals",loc:"Vadodara, Gujarat",desc:"Switchgear, cables and electrical fittings at factory rates.",rating:"4.7"}
-  ];
-  const supGrid = document.getElementById('supGrid');
-  suppliers.forEach(s=>{
-    const el = document.createElement('div');
-    el.className='sup-card';
-    el.innerHTML = `
+  <section class="sup-section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Featured verified suppliers</h2>
+        <p>Businesses that have completed identity and trade verification</p>
+      </div>
+      <a class="see-all" href="#">See all suppliers →</a>
+    </div>
+    <div class="sup-grid" id="supGrid"></div>
+  </section>
+
+  <section class="stats-band">
+    <div class="wrap stats-grid">
+      <div><b>60,000+</b><span>Verified sellers</span></div>
+      <div><b>4.2M</b><span>Products listed</span></div>
+      <div><b>28,000</b><span>Daily buy requests</span></div>
+      <div><b>900+</b><span>Cities served</span></div>
+    </div>
+  </section>
+
+  <section class="sell-cta wrap">
+    <div class="sell-box">
+      <div>
+        <h3>Have a factory, mill, or warehouse? Start selling wholesale today.</h3>
+        <p>List your catalog, get discovered by verified buyers, and receive requirements matched to what you make.</p>
+      </div>
+      <button class="btn btn-primary rounded-pill border-0">Register as a Seller</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-logo">TradeMandi</div>
+          <p style="max-width:220px;line-height:1.6;">India's B2B marketplace connecting bulk buyers with verified
+            manufacturers and wholesalers.</p>
+        </div>
+        <div>
+          <h6>For Buyers</h6>
+          <ul>
+            <li><a href="#">Post a Requirement</a></li>
+            <li><a href="#">Browse Categories</a></li>
+            <li><a href="#">Verified Sellers</a></li>
+            <li><a href="#">Track Enquiry</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>For Sellers</h6>
+          <ul>
+            <li><a href="#">Sell on TradeMandi</a></li>
+            <li><a href="#">Seller Dashboard</a></li>
+            <li><a href="#">Verification Process</a></li>
+            <li><a href="#">Pricing Plans</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Company</h6>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Stay updated</h6>
+          <p style="margin:0 0 10px;">Get sourcing tips and market trends in your inbox.</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 TradeMandi Pvt. Ltd. All rights reserved.</span>
+        <span>Terms · Privacy · Grievance Redressal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const categories = [
+      { icon: "🧵", name: "Textiles & Apparel", count: "48,200 sellers" },
+      { icon: "⚙️", name: "Industrial Machinery", count: "31,500 sellers" },
+      { icon: "🌾", name: "Agro & Food Grains", count: "52,800 sellers" },
+      { icon: "🔌", name: "Electronics & Electricals", count: "39,100 sellers" },
+      { icon: "🧪", name: "Chemicals & Dyes", count: "22,700 sellers" },
+      { icon: "📦", name: "Packaging Material", count: "18,400 sellers" },
+      { icon: "🏗️", name: "Building & Construction", count: "27,600 sellers" },
+      { icon: "💊", name: "Pharma & Healthcare", count: "15,300 sellers" },
+      { icon: "🚗", name: "Auto Parts", count: "24,900 sellers" },
+      { icon: "🪑", name: "Furniture & Furnishing", count: "19,200 sellers" },
+      { icon: "💎", name: "Gems & Jewellery", count: "12,600 sellers" },
+      { icon: "🧴", name: "Cosmetics & Personal Care", count: "14,000 sellers" }
+    ];
+    const catGrid = document.getElementById('catGrid');
+    categories.forEach(c => {
+      const el = document.createElement('div');
+      el.className = 'cat-card';
+      el.innerHTML = `<div class="cat-icon">${c.icon}</div><b>${c.name}</b><small>${c.count}</small>`;
+      catGrid.appendChild(el);
+    });
+
+    const suppliers = [
+      { abbr: "SR", name: "Shree Ram Textiles", loc: "Surat, Gujarat", desc: "Manufacturer of cotton and blended fabrics, bulk export quality.", rating: "4.8" },
+      { abbr: "AE", name: "Apex Engg. Works", loc: "Ludhiana, Punjab", desc: "Precision machine parts and industrial tooling since 1994.", rating: "4.6" },
+      { abbr: "KA", name: "Krishna Agro Foods", loc: "Indore, MP", desc: "Wholesale grains, pulses and spices sourced direct from farms.", rating: "4.9" },
+      { abbr: "VE", name: "Vivid Electricals", loc: "Vadodara, Gujarat", desc: "Switchgear, cables and electrical fittings at factory rates.", rating: "4.7" }
+    ];
+    const supGrid = document.getElementById('supGrid');
+    suppliers.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'sup-card';
+      el.innerHTML = `
       <div class="sup-top">
         <div class="sup-logo">${s.abbr}</div>
         <div>
@@ -402,30 +1132,31 @@
         <span class="rating">★ ${s.rating}/5</span>
         <button>View Products</button>
       </div>`;
-    supGrid.appendChild(el);
-  });
+      supGrid.appendChild(el);
+    });
 
-  const rfqs = [
-    {qty:"500 kg", item:"Basmati Rice (1121 variety)", place:"Nagpur, Maharashtra", tag:"New"},
-    {qty:"200 units", item:"LED Panel Lights 40W", place:"Pune, Maharashtra", tag:"Urgent"},
-    {qty:"1,000 mtr", item:"Cotton Denim Fabric", place:"Tirupur, Tamil Nadu", tag:"New"},
-    {qty:"50 tons", item:"HDPE Granules", place:"Ankleshwar, Gujarat", tag:""},
-    {qty:"300 pcs", item:"Stainless Steel Ball Valves", place:"Rajkot, Gujarat", tag:"Urgent"},
-    {qty:"2,000 kg", item:"Turmeric Powder (bulk)", place:"Erode, Tamil Nadu", tag:"New"},
-    {qty:"120 units", item:"Industrial Air Compressors", place:"Coimbatore, TN", tag:""},
-    {qty:"800 mtr", item:"PVC Pipes 4-inch", place:"Kanpur, UP", tag:"New"}
-  ];
-  const track = document.getElementById('rfqTrack');
-  function renderRFQ(list){
-    return list.map(r=>`
+    const rfqs = [
+      { qty: "500 kg", item: "Basmati Rice (1121 variety)", place: "Nagpur, Maharashtra", tag: "New" },
+      { qty: "200 units", item: "LED Panel Lights 40W", place: "Pune, Maharashtra", tag: "Urgent" },
+      { qty: "1,000 mtr", item: "Cotton Denim Fabric", place: "Tirupur, Tamil Nadu", tag: "New" },
+      { qty: "50 tons", item: "HDPE Granules", place: "Ankleshwar, Gujarat", tag: "" },
+      { qty: "300 pcs", item: "Stainless Steel Ball Valves", place: "Rajkot, Gujarat", tag: "Urgent" },
+      { qty: "2,000 kg", item: "Turmeric Powder (bulk)", place: "Erode, Tamil Nadu", tag: "New" },
+      { qty: "120 units", item: "Industrial Air Compressors", place: "Coimbatore, TN", tag: "" },
+      { qty: "800 mtr", item: "PVC Pipes 4-inch", place: "Kanpur, UP", tag: "New" }
+    ];
+    const track = document.getElementById('rfqTrack');
+    function renderRFQ(list) {
+      return list.map(r => `
       <div class="rfq-item">
-        <span class="qty">${r.qty}</span> ${r.item} needed ${r.tag ? `<span class="tag">${r.tag}</span>`:''}
+        <span class="qty">${r.qty}</span> ${r.item} needed ${r.tag ? `<span class="tag">${r.tag}</span>` : ''}
         <div class="place">📍 ${r.place}</div>
       </div>`).join('');
-  }
-  track.innerHTML = renderRFQ(rfqs) + renderRFQ(rfqs);
-</script>
-<script src="seller.js"></script>
+    }
+    track.innerHTML = renderRFQ(rfqs) + renderRFQ(rfqs);
+  </script>
+  <script src="seller.js"></script>
 
 </body>
+
 </html>
