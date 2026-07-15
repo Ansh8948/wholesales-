@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Log In — TradeMandi</title>
+<title>Log In</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -97,10 +97,129 @@
   }
   .form-card{width:100%;max-width:380px;}
 
-  .tab-row{display:flex;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:28px;background:var(--paper-2);}
-  .tab-btn{flex:1;padding:10px 0;border-radius:7px;font-weight:700;font-size:13.5px;background:transparent;color:var(--ink-soft);transition:background .15s ease, color .15s ease;}
-  .tab-btn.active{background:var(--navy);color:var(--white);}
+  .tab-row{display:flex;border:1px;border-radius:20px;padding:4px;margin-bottom:28px;background:var(--paper-2);}
+  /* .tab-btn{flex:1;padding:10px 0;border-radius:7px;font-weight:700;font-size:13.5px;background:transparent;color:var(--ink-soft);transition:background .15s ease, color .15s ease;} */
+  /* .tab-btn.active{background:var(--navy);color:var(--white);} */
+.tab-btn{
+    width: 100%;
+    padding: 14px 20px;
 
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+}
+
+/* Hover */
+.tab-btn:hover{
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37,99,235,0.35);
+}
+
+/* Click */
+.tab-btn:active{
+    transform: scale(0.98);
+}
+
+/* Focus */
+.tab-btn:focus-visible{
+    outline: none;
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.25),
+        0 12px 28px rgba(37,99,235,.35);
+}
+
+/* Responsive */
+@media (max-width:768px){
+    .tab-btn{
+        padding: 13px 18px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width:480px){
+    .tab-btn{
+        padding: 12px 16px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+}
+
+/* Submit Button after login or signup */
+.tab-submit{
+    width: 100%;
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+/* Hover */
+.tab-submit:hover{
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+}
+
+/* Click */
+.tab-submit:active{
+    transform: scale(0.98);
+}
+
+/* Keyboard Focus */
+.tab-submit:focus{
+    outline: none;
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,0.25),
+        0 8px 20px rgba(37,99,235,0.30);
+}
+
+/* Disabled */
+.tab-submit:disabled{
+    background: #93c5fd;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width:768px){
+    .tab-submit{
+        padding: 13px 18px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width:480px){
+    .tab-submit{
+        padding: 12px 16px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+}
   .form-view{display:none;}
   .form-view.active{display:block;animation:fadeIn .25s ease;}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
@@ -193,7 +312,7 @@
     </div>
     <div class="brand-stats">
       <div>60K+<span>Verified sellers</span></div>
-      <div>4.2M<span>Products listed</span></div>
+      <div>1.1M<span>Products listed</span></div>
       <div>900+<span>Cities covered</span></div>
     </div>
   </div>
@@ -203,7 +322,7 @@
     <div class="form-card">
 
       <div class="tab-row">
-        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Log In</button>
+        <button class="tab-btn active " id="tabLogin" onclick="switchTab('login')">Log In</button>
         <button class="tab-btn" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
       </div>
 
@@ -211,7 +330,7 @@
       <div class="form-view active" id="viewLogin">
         <div class="form-head">
           <h2>Welcome back</h2>
-          <p>New to TradeMandi? <a href="#" onclick="switchTab('signup');return false;">Create a free account</a></p>
+          <p>New to MyMart? <a href="#" onclick="switchTab('signup');return false;">Create a free account</a></p>
         </div>
 
         <form id="loginForm" novalidate>
@@ -235,7 +354,7 @@
             <a class="forgot" href="#">Forgot password?</a>
           </div>
 
-          <button type="submit" class="btn-primary">Log In</button>
+          <button type="submit" class="tab-submit">submit</button>
         </form>
 
         <div class="divider">or</div>
@@ -248,7 +367,7 @@
       <div class="form-view" id="viewSignup">
         <div class="form-head">
           <h2>Create your free account</h2>
-          <p>Already registered? <a href="#" onclick="switchTab('login');return false;">Log in</a></p>
+          <p>Already registered? <a href="#" onclick="switchTab('login');return false;">Log In</a></p>
         </div>
 
         <form id="signupForm" novalidate>
@@ -306,7 +425,7 @@
 
           <div class="terms-row">
             <input type="checkbox" id="agreeTerms">
-            <label for="agreeTerms">I agree to TradeMandi's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>, and consent to be contacted regarding my requirements.</label>
+            <label for="agreeTerms">I agree to MyMart's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>, and consent to be contacted regarding my requirements.</label>
           </div>
 
           <button type="submit" class="btn-primary">Create Free Account</button>

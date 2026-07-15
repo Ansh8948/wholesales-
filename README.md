@@ -1,5 +1,5 @@
 # wholesales-
 git add .
-git commit -m"jo bhi change kiya ho "
+git commit -m"became a seller"
 git push origin main 
 
